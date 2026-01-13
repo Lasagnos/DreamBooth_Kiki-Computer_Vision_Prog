@@ -1,0 +1,21 @@
+% File made for quick access to commands
+
+rm -r dreambooth-kiki-model/
+python train_dreambooth_customize.py
+sbatch dreambooth_kiki_model.sbatch
+tail -f /scratch.hpc/[USERNAME]/dreambooth_kiki_model.out
+
+
+sbatch dreambooth_test.sbatch
+tail -f /scratch.hpc/[USERNAME]/dreambooth_test.out
+
+scp -r [USERNAME]@giano.cs.unibo.it:/scratch.hpc/[USERNAME]/dreambooth-kiki-generated C:\Users\[LOCAL_USERNAME]\Desktop\CompVis\CompVisProg
+
+
+scp C:\Users\[LOCAL_USERNAME]\Desktop\CompVis\CompVisProg\train_dreambooth_customize.py [USERNAME]@giano.cs.unibo.it:/scratch.hpc/[USERNAME]
+
+
+ssh [USERNAME]@giano.cs.unibo.it
+
+cd /scratch.hpc/[USERNAME]
+source dreambooth-env/bin/activate
